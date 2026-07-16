@@ -120,6 +120,7 @@ pub fn parse_border(
     ))
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod border_block {
     use super::*;
     pub use crate::properties::generated::shorthands::border_block::*;
@@ -231,6 +232,7 @@ pub mod border_radius {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod corner_shape {
     pub use crate::properties::generated::shorthands::corner_shape::*;
 
@@ -467,7 +469,6 @@ pub mod border {
             {
                 return Ok(());
             }
-
             let all_equal = {
                 let border_top_width = self.border_top_width;
                 let border_top_style = self.border_top_style;
@@ -716,6 +717,7 @@ pub mod offset {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod columns {
     pub use crate::properties::generated::shorthands::columns::*;
 
@@ -976,7 +978,9 @@ pub mod white_space {
     }
 }
 
-#[cfg(feature = "gecko")]
+// Available under servo too (not gecko-only): the `-webkit-text-stroke`
+// shorthand is now servo-visible behind `layout.unimplemented` to back Lynx's
+// unprefixed `text-stroke`, and its sub-longhand parses are servo-available.
 pub mod _webkit_text_stroke {
     pub use crate::properties::generated::shorthands::_webkit_text_stroke::*;
 
@@ -1007,6 +1011,7 @@ pub mod _webkit_text_stroke {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod list_style {
     pub use crate::properties::generated::shorthands::list_style::*;
 
@@ -1360,6 +1365,11 @@ pub mod place_self {
         let justify = match justify {
             Ok(v) => v,
             Err(..) => {
+                #[cfg(feature = "lynx")]
+                if !align.is_valid_on_both_axes() {
+                    return Err(ParseError::custom(StyleParseErrorKind::UnspecifiedError));
+                }
+                #[cfg(not(feature = "lynx"))]
                 debug_assert!(align.is_valid_on_both_axes());
                 align
             },
@@ -1397,9 +1407,20 @@ pub mod place_items {
         input: &mut Parser,
     ) -> Result<Longhands, ParseError> {
         let align = ItemPlacement::parse_block(context, input)?;
+        #[cfg(not(feature = "lynx"))]
         let justify = input
             .try_parse(|input| ItemPlacement::parse_inline(context, input))
-            .unwrap_or(align);
+            .unwrap_or_else(|_| align.clone());
+        #[cfg(feature = "lynx")]
+        let justify = match input.try_parse(|input| ItemPlacement::parse_inline(context, input)) {
+            Ok(value) => value,
+            Err(..) => {
+                if !align.is_valid_on_both_axes() {
+                    return Err(ParseError::custom(StyleParseErrorKind::UnspecifiedError));
+                }
+                align.clone()
+            },
+        };
 
         Ok(expanded! {
             align_items: align,
@@ -2037,6 +2058,7 @@ pub mod transition {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod outline {
     pub use crate::properties::generated::shorthands::outline::*;
 
