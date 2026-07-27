@@ -167,7 +167,7 @@ fn background_clip_border_area_enabled(context: &ParserContext) -> bool {
 }
 
 fn background_clip_text_enabled(_: &ParserContext) -> bool {
-    crate::pref!("layout.css.background-clip.text.enabled", gecko = true)
+    cfg!(feature = "lynx") || crate::pref!("layout.css.background-clip.text.enabled", gecko = true)
 }
 
 /// The specified value of the `background-clip` and `mask-clip` properties.
@@ -214,8 +214,12 @@ pub enum BackgroundClip {
     #[value_info(skip)]
     NoClip,
     // TODO: text and border-area are supposed to combine in backgrounds-4...
+    // Lynx supports `background-clip: text` as a Core value (it is also the
+    // lowering target for Lynx's gradient-valued `color` sugar), so the lynx
+    // engine parses it unconditionally; stock servo keeps it behind the
+    // backgrounds-4 pref, and gecko keeps its unconditional support.
     #[parse(condition = "background_clip_text_enabled")]
-    #[cfg_attr(feature = "servo", value_info(skip))]
+    #[cfg_attr(all(feature = "servo", not(feature = "lynx")), value_info(skip))]
     Text,
     #[cfg_attr(
         not(feature = "lynx"),
