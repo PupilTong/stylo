@@ -271,10 +271,7 @@ impl BackgroundClip {
     }
 
     /// Parse the value of the `mask-clip` property.
-    pub fn parse_for_mask(
-        context: &ParserContext,
-        input: &mut Parser,
-    ) -> Result<Self, ParseError> {
+    pub fn parse_for_mask(context: &ParserContext, input: &mut Parser) -> Result<Self, ParseError> {
         let clip = <Self as Parse>::parse(context, input)?;
         if !clip.validity().intersects(ClipValidity::MASK) {
             return Err(ParseError::custom(StyleParseErrorKind::UnspecifiedError));
