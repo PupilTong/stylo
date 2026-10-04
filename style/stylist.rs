@@ -1414,6 +1414,17 @@ impl Stylist {
     }
 
     /// Computes a fallback style lazily given the current and parent styles, and name.
+    ///
+    /// `style` is the element's base style (its position fallback base
+    /// styles, css-anchor-position-1 §6.5), `scope` the cascade level the
+    /// `position-try-fallbacks` declaration came from (its tree scope decides
+    /// which `@position-try` rules its `<dashed-ident>`s see), and
+    /// `fallback_item` one entry of that property. Returns the option's style:
+    /// the named `@position-try` rule's declarations in the Position Fallback
+    /// Origin, then the item's try tactic (§6.5.2); or, for a
+    /// `<position-area>` item, the base style with only `position-area`
+    /// replaced. `None` when the item names an unknown `@position-try` rule
+    /// (§6.1: the entry has no effect).
     pub fn resolve_position_try<E>(
         &self,
         style: &ComputedValues,
