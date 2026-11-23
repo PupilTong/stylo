@@ -798,6 +798,8 @@ type = "SVGPaint"
 initial = "crate::values::computed::SVGPaint::BLACK"
 struct = "inherited_svg"
 boxed = true
+# The `lynx` `<color>` grammar has no `currentcolor`; SVG paint takes it.
+lynx_parse_method = "parse_with_currentcolor"
 spec = "https://svgwg.org/svg2-draft/painting.html#SpecifyingFillPaint"
 affects = "paint"
 
@@ -2280,6 +2282,8 @@ affects = "layout"
 type = "Color"
 initial = "computed::Color::BLACK"
 struct = "svg"
+# The `lynx` `<color>` grammar has no `currentcolor`; SVG paint takes it.
+lynx_parse_method = "parse_with_currentcolor"
 servo_pref = "layout.css.svg-properties.enabled"
 spec = "https://svgwg.org/svg2-draft/pservers.html#StopColorProperties"
 affects = "paint"
@@ -2297,6 +2301,8 @@ type = "SVGPaint"
 initial = "Default::default()"
 struct = "inherited_svg"
 boxed = true
+# The `lynx` `<color>` grammar has no `currentcolor`; SVG paint takes it.
+lynx_parse_method = "parse_with_currentcolor"
 spec = "https://svgwg.org/svg2-draft/painting.html#SpecifyingStrokePaint"
 affects = "paint"
 
