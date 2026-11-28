@@ -4,8 +4,11 @@
 
 //! Computed types for CSS values related to effects.
 
+#[cfg(feature = "lynx")]
+use crate::values::Impossible;
 use crate::values::computed::color::Color;
 use crate::values::computed::length::{Length, NonNegativeLength};
+#[cfg(not(feature = "lynx"))]
 use crate::values::computed::url::ComputedUrl;
 use crate::values::computed::{Angle, Number};
 use crate::values::generics::effects::BoxShadow as GenericBoxShadow;
@@ -17,7 +20,13 @@ pub use crate::values::specified::effects::Blend;
 pub type BoxShadow = GenericBoxShadow<Color, Length, NonNegativeLength, Length>;
 
 /// A computed value for a single `filter`.
+#[cfg(not(feature = "lynx"))]
 pub type Filter = GenericFilter<Angle, Number, Length, SimpleShadow, ComputedUrl>;
+
+/// A computed value for a single `filter`: `url()` filters are not part of the
+/// `lynx` grammar.
+#[cfg(feature = "lynx")]
+pub type Filter = GenericFilter<Angle, Number, Length, SimpleShadow, Impossible>;
 
 /// A computed value for the `drop-shadow()` filter.
 pub type SimpleShadow = GenericSimpleShadow<Color, Length, NonNegativeLength>;

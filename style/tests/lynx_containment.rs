@@ -19,7 +19,6 @@
 
 use cssparser::Parser as CssParser;
 use style::context::QuirksMode;
-use style::custom_properties::AttrTaint;
 use style::parser::{Parse, ParserContext};
 use style::properties::declaration_block::{parse_one_declaration_into, parse_style_attribute};
 use style::properties::{
@@ -28,6 +27,7 @@ use style::properties::{
 };
 use style::servo::restyle_damage::ServoRestyleDamage;
 use style::stylesheets::{CssRuleType, Origin, UrlExtraData};
+use style::substitution::AttrTaint;
 use style::values::computed::ContainIntrinsicSize as ComputedContainIntrinsicSize;
 use style::values::specified::box_::{
     Contain, ContainIntrinsicSize, ContainerName, ContainerType, ContentVisibility,

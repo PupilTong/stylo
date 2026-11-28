@@ -423,6 +423,8 @@ impl TElement for TestElement {
         false
     }
 
+    fn set_may_have_animations(&self) {}
+
     fn has_animations(&self, _: &SharedStyleContext) -> bool {
         false
     }
@@ -455,12 +457,13 @@ impl TElement for TestElement {
         false
     }
 
-    fn synthesize_presentational_hints_for_legacy_attributes<V>(
+    fn synthesize_presentational_hints_for_legacy_attributes<'a, V>(
         &self,
         _: VisitedHandlingMode,
         _: &mut V,
     ) where
-        V: Push<ApplicableDeclarationBlock>,
+        V: Push<ApplicableDeclarationBlock<'a>>,
+        Self: 'a,
     {
     }
 

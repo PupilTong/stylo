@@ -1157,15 +1157,6 @@ affects = "layout"
 # infinite`), which applies to `display: grid-lanes` containers. Lynx has no
 # such property, so it exists only under the `lynx` feature, alongside the
 # grid longhands whose struct it shares.
-[fit-tolerance]
-lynx_only = true
-type = "FitTolerance"
-initial = "computed::FitTolerance::normal()"
-struct = "position"
-spec = "https://drafts.csswg.org/css-grid-3/#propdef-fit-tolerance"
-servo_restyle_damage = "rebuild_box"
-affects = "layout"
-
 [height]
 type = "Size"
 initial = "computed::Size::auto()"

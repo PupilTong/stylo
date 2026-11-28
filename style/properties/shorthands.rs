@@ -576,7 +576,12 @@ pub mod vertical_align {
             parsed += 1;
 
             try_parse_one!(input, baseline_source, BaselineSource::parse_non_auto);
+            // Under `lynx` no `alignment-baseline` keyword is pref-gated, so its derived
+            // parser takes no context.
+            #[cfg(not(feature = "lynx"))]
             try_parse_one!(context, input, alignment_baseline, AlignmentBaseline::parse);
+            #[cfg(feature = "lynx")]
+            try_parse_one!(input, alignment_baseline, AlignmentBaseline::parse);
             try_parse_one!(context, input, baseline_shift, BaselineShift::parse);
 
             parsed -= 1;
@@ -1158,6 +1163,7 @@ pub mod gap {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod marker {
     pub use crate::properties::generated::shorthands::marker::*;
 
@@ -2813,6 +2819,7 @@ pub mod font_variant {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod font_synthesis {
     pub use crate::properties::generated::shorthands::font_synthesis::*;
 
@@ -2920,6 +2927,7 @@ pub mod font_synthesis {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod text_box {
     pub use crate::properties::generated::shorthands::text_box::*;
 
@@ -2988,6 +2996,7 @@ pub mod text_box {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 pub mod text_emphasis {
     pub use crate::properties::generated::shorthands::text_emphasis::*;
 

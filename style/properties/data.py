@@ -125,7 +125,6 @@ PRIORITARY_PROPERTY_DEPENDENCIES = {
         "font-weight",
         "font-width",
         "font-style",
-        "font-size-adjust",
     ],
 }
 
@@ -917,7 +916,6 @@ LYNX_INTERNAL_LONGHANDS = frozenset(
         "column-count",
         "column-width",
         "float",
-        "font-size-adjust",
         "forced-color-adjust",
         "isolation",
         "math-depth",

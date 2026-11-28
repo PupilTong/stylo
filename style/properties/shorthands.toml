@@ -228,7 +228,7 @@ kind = "two_properties"
 # that `cqw`/`cqh` are a standard implementation). It carries the same
 # `servo_pref` as its two longhands, so a stock Servo build keeps the whole
 # family gated together and `LonghandsToSerialize` keeps non-`Option` fields.
-servo_pref = "layout.container-queries.enabled"
+servo_pref = "layout.css.container-queries.enabled"
 sub_properties = ["container-name", "container-type"]
 spec = "https://drafts.csswg.org/css-contain-3/#container-shorthand"
 
@@ -402,7 +402,7 @@ gecko_pref = "layout.css.scroll-driven-animations.enabled"
 # lynx-vello: see scroll-timeline; animation-range-start/-end already carry
 # this pref.
 [animation-range]
-servo_pref = "layout.unimplemented"
+servo_pref = "layout.css.scroll-driven-animations.enabled"
 sub_properties = ["animation-range-start", "animation-range-end"]
 spec = "https://drafts.csswg.org/scroll-animations-1/#animation-range"
 gecko_pref = "layout.css.scroll-driven-animations.enabled"

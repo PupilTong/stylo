@@ -26,6 +26,7 @@ use crate::values::generics::effects::SimpleShadow as GenericSimpleShadow;
 use crate::values::generics::{NonNegative, ZeroToOne};
 use crate::values::specified::color::Color;
 use crate::values::specified::length::{Length, NonNegativeLength};
+#[cfg(not(feature = "lynx"))]
 use crate::values::specified::url::SpecifiedUrl;
 use crate::values::specified::{Angle, NonNegativeNumberOrPercentage, Number, NumberOrPercentage};
 use cssparser::{Parser, match_ignore_ascii_case};
@@ -36,7 +37,14 @@ pub type BoxShadow =
     GenericBoxShadow<Option<Color>, Length, Option<NonNegativeLength>, Option<Length>>;
 
 /// A specified value for a single `filter`.
+#[cfg(not(feature = "lynx"))]
 pub type SpecifiedFilter = GenericFilter<Angle, FilterFactor, Length, SimpleShadow, SpecifiedUrl>;
+
+/// A specified value for a single `filter`: `url()` filters are not part of the
+/// `lynx` grammar.
+#[cfg(feature = "lynx")]
+pub type SpecifiedFilter =
+    GenericFilter<Angle, FilterFactor, Length, SimpleShadow, crate::values::Impossible>;
 
 pub use self::SpecifiedFilter as Filter;
 
@@ -277,6 +285,7 @@ impl Filter {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 fn svg_filter_url_enabled(_: &ParserContext) -> bool {
     crate::pref!("layout.css.filter-urls.enabled", gecko = true)
 }
@@ -284,6 +293,7 @@ fn svg_filter_url_enabled(_: &ParserContext) -> bool {
 impl Parse for Filter {
     #[inline]
     fn parse(context: &ParserContext, input: &mut Parser) -> Result<Self, ParseError> {
+        #[cfg(not(feature = "lynx"))]
         if svg_filter_url_enabled(context) {
             if let Ok(url) = input.try_parse(|i| SpecifiedUrl::parse(context, i)) {
                 return Ok(GenericFilter::Url(url));

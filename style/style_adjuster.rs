@@ -41,6 +41,7 @@ pub struct StyleAdjuster<'a, 'b: 'a> {
     style: &'a mut StyleBuilder<'b>,
 }
 
+#[cfg(not(feature = "lynx"))]
 fn is_topmost_svg_svg_element<E>(e: E) -> bool
 where
     E: TElement,
@@ -63,6 +64,7 @@ where
 }
 
 // https://drafts.csswg.org/css-display/#unbox
+#[cfg(not(feature = "lynx"))]
 fn is_effective_display_none_for_display_contents<E>(element: E) -> bool
 where
     E: TElement,
