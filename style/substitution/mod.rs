@@ -7,6 +7,8 @@
 
 pub mod attr;
 pub mod env;
+#[cfg(feature = "lynx")]
+pub mod if_function;
 pub mod var;
 
 use crate::custom_properties::{
@@ -35,6 +37,8 @@ use style_traits::{ParseError, ParsingMode, StyleParseErrorKind};
 
 pub use self::attr::AttrFunction;
 pub use self::env::EnvFunction;
+#[cfg(feature = "lynx")]
+pub use self::if_function::IfFunction;
 pub use self::var::VarFunction;
 
 /// Substitution function name.
@@ -47,6 +51,9 @@ pub enum SubstitutionFunctionKind {
     Env,
     /// DOM attribute
     Attr,
+    /// Conditional value: https://drafts.csswg.org/css-values-5/#if-notation
+    #[cfg(feature = "lynx")]
+    If,
 }
 
 /// Context for parsing an arbitrary substitution function.
@@ -200,15 +207,51 @@ fn parse_declaration_value_block(
     context: &mut SubstitutionParserContext,
     references: &mut References,
 ) -> Result<(TokenSerializationType, TokenSerializationType), ParseError> {
+    parse_declaration_value_block_until::<BlockEnd>(input, context, references)
+}
+
+/// Where a declaration-value block ends. A type parameter rather than a value, so that an ordinary
+/// block, which ends only at its end, examines no token and saves no parser state for it.
+trait ValueEnd {
+    /// Whether any top-level token can end the block early.
+    const EXAMINES_TOKENS: bool;
+
+    /// Whether the block ends before `token`, a token at its top level.
+    fn ends_before(token: &Token) -> bool;
+}
+
+/// The block ends at its end.
+struct BlockEnd;
+
+impl ValueEnd for BlockEnd {
+    const EXAMINES_TOKENS: bool = false;
+
+    fn ends_before(_: &Token) -> bool {
+        false
+    }
+}
+
+/// Like parse_declaration_value_block, but end before the first top-level token that `E` ends the
+/// block at.
+fn parse_declaration_value_block_until<E: ValueEnd>(
+    input: &mut Parser,
+    context: &mut SubstitutionParserContext,
+    references: &mut References,
+) -> Result<(TokenSerializationType, TokenSerializationType), ParseError> {
     let mut is_first = true;
     let mut first_token_type = TokenSerializationType::Nothing;
     let mut last_token_type = TokenSerializationType::Nothing;
     let mut prev_reference_index: Option<usize> = None;
     loop {
+        let token_state = E::EXAMINES_TOKENS.then(|| input.state());
         let token_start = input.position();
         let Ok(token) = input.next_including_whitespace_and_comments() else {
             break;
         };
+        if E::EXAMINES_TOKENS && E::ends_before(token) {
+            input.reset(token_state.as_ref().unwrap());
+            break;
+        }
 
         let prev_token_type = last_token_type;
         let serialization_type = token.serialization_type();
@@ -289,7 +332,7 @@ fn parse_declaration_value_block(
                     // Bubble up flags from our nested values, so we know what we might reference
                     // from the outer scope.
                     function.for_each_unparsed_value(|value| {
-                        references.flags |= value.references.flags
+                        references.flags |= value.references.flags & function.nested_flags()
                     });
                     prev_reference_index = Some(references.refs.len());
                     references.refs.push(SubstitutionFunctionReference {
@@ -445,6 +488,9 @@ pub enum SubstitutionFunction {
     Env(EnvFunction),
     /// An `attr()` reference.
     Attr(AttrFunction),
+    /// An `if()` reference.
+    #[cfg(feature = "lynx")]
+    If(IfFunction),
 }
 
 impl SubstitutionFunction {
@@ -459,6 +505,8 @@ impl SubstitutionFunction {
             SubstitutionFunctionKind::Var => Self::Var(VarFunction::parse(input, context)?),
             SubstitutionFunctionKind::Env => Self::Env(EnvFunction::parse(input, context)?),
             SubstitutionFunctionKind::Attr => Self::Attr(AttrFunction::parse(input, context)?),
+            #[cfg(feature = "lynx")]
+            SubstitutionFunctionKind::If => Self::If(IfFunction::parse(input, context)?),
         })
     }
 
@@ -469,7 +517,19 @@ impl SubstitutionFunction {
             Self::Var(..) => ReferenceFlags::VAR,
             Self::Env(..) => ReferenceFlags::ENV,
             Self::Attr(..) => ReferenceFlags::ATTR,
+            #[cfg(feature = "lynx")]
+            Self::If(..) => IfFunction::REFERENCE_FLAGS,
         }
+    }
+
+    /// The flags of the function's nested values that bubble up to the value referencing it.
+    #[inline]
+    fn nested_flags(&self) -> ReferenceFlags {
+        #[cfg(feature = "lynx")]
+        if let Self::If(..) = self {
+            return IfFunction::NESTED_FLAGS;
+        }
+        ReferenceFlags::all()
     }
 
     fn replace<'a>(
@@ -481,6 +541,8 @@ impl SubstitutionFunction {
             Self::Var(function) => function.replace(source, context),
             Self::Env(function) => function.replace(source, context),
             Self::Attr(function) => function.replace(source, context),
+            #[cfg(feature = "lynx")]
+            Self::If(function) => function.replace(source, context),
         }
     }
 
@@ -494,6 +556,8 @@ impl SubstitutionFunction {
             Self::Var(function) => function.for_each_unparsed_value(f),
             Self::Env(function) => function.for_each_unparsed_value(f),
             Self::Attr(function) => function.for_each_unparsed_value(f),
+            #[cfg(feature = "lynx")]
+            Self::If(function) => function.for_each_unparsed_value(f),
         }
     }
 }

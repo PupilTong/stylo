@@ -863,6 +863,8 @@ pub fn substitute_references_if_needed_and_apply(
                 .insert_attr(name, value);
         },
         SubstitutionFunctionKind::Env => unreachable!("Kind cannot be env."),
+        #[cfg(feature = "lynx")]
+        SubstitutionFunctionKind::If => unreachable!("Kind cannot be if."),
     }
 }
 

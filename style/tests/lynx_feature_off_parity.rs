@@ -325,6 +325,50 @@ fn named_range_keyframe_selectors_stay_pref_gated() {
 }
 
 #[test]
+fn if_is_not_a_substitution_function() {
+    // css-values-5 `if()` is an arbitrary substitution function only under
+    // the `lynx` feature. Otherwise it is an unknown function, which a
+    // property that does not accept it rejects at parse time.
+    assert!(!parses("color", "if(style(--x): red; else: blue)"));
+    assert!(!parses("width", "if(else: 1px)"));
+    assert!(style::properties::ARBITRARY_SUBSTITUTION_FUNCTIONS
+        .iter()
+        .all(|name| *name != "if"));
+    // A custom property keeps it as tokens that reference nothing.
+    let url_data = url_data();
+    let context = style::parser::ParserContext::new(
+        Origin::Author,
+        &url_data,
+        Some(CssRuleType::Style),
+        ParsingMode::DEFAULT,
+        QuirksMode::NoQuirks,
+        Default::default(),
+        None,
+        None,
+        style::substitution::AttrTaint::default(),
+    );
+    let value = style::custom_properties::VariableValue::parse(
+        &context,
+        &mut cssparser::Parser::new("if(style(--x): var(--y)) z"),
+    )
+    .unwrap();
+    assert_eq!(
+        value.references.refs.len(),
+        1,
+        "only the var() is a reference"
+    );
+}
+
+#[test]
+fn tree_counting_functions_stay_pref_gated() {
+    // `sibling-index()` / `sibling-count()` are enabled under the `lynx`
+    // feature and otherwise stay behind their pref (false).
+    assert!(!parses("width", "calc(10px * sibling-index())"));
+    assert!(!parses("z-index", "sibling-count()"));
+    assert!(parses("width", "calc(10px * 2)"));
+}
+
+#[test]
 fn anchor_positioning_stays_pref_gated() {
     // css-anchor-position-1 is ported to servo for the `lynx` feature's
     // benefit: its properties behind `layout.unimplemented`, `anchor()`,
