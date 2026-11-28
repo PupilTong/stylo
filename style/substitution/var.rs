@@ -69,7 +69,7 @@ impl VarFunction {
         Ok(substitution)
     }
 
-    fn resolve_custom_property<'a>(
+    pub(super) fn resolve_custom_property<'a>(
         name: &Name,
         context: &mut SubstitutionReplacementContext<'a, '_, '_, '_>,
     ) -> Option<Substitution<'a>> {

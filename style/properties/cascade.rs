@@ -35,6 +35,8 @@ use crate::style_adjuster::StyleAdjuster;
 use crate::stylesheets::container_rule::ContainerSizeQuery;
 use crate::stylesheets::layer_rule::LayerOrder;
 use crate::stylist::Stylist;
+#[cfg(feature = "lynx")]
+use crate::substitution::{IfFunction, if_function::ElementStyleQuery};
 use crate::substitution::{
     ReferenceFlags, References, SubstitutionArgument, SubstitutionFunction,
     SubstitutionFunctionKind, SubstitutionReplacementContext,
@@ -2391,6 +2393,22 @@ fn substitute_all(
                         };
                         (VarType::Custom(name.0.clone()), var_fn.fallback.as_ref())
                     },
+                    #[cfg(feature = "lynx")]
+                    SubstitutionFunction::If(ref if_fn) => {
+                        visit_if_references(
+                            var,
+                            if_fn,
+                            source,
+                            index,
+                            property_id,
+                            references_from_non_custom_properties,
+                            context,
+                            lowlink,
+                            self_ref,
+                            non_custom_references,
+                        );
+                        continue;
+                    },
                 };
 
                 visit_link(
@@ -2431,6 +2449,116 @@ fn substitute_all(
                     refs_stack.push(&fallback.references);
                 }
             }
+        }
+    }
+
+    /// Traverse the references of an `if()` in the value of the variable at order index `index`.
+    ///
+    /// Its branches are taken in order, the way "replace an if() function" (css-values-5 §8.3)
+    /// takes them: the substitution functions in a condition, the font-relative units it spells
+    /// and the custom properties its `style()` tests read are traversed, which resolves them, and
+    /// the condition is then evaluated; the value of the first true condition is traversed, and no
+    /// later branch is. A branch that is not reached creates no edge, so a cycle through it does
+    /// not count. Once the variable is found to be in a cycle it is invalid whatever the
+    /// conditions say, and the walk stops. A non-custom declaration's references (`var` is `None`)
+    /// have no node of their own, so they are never in a cycle.
+    #[cfg(feature = "lynx")]
+    fn visit_if_references<'a, 'b, 'c, 'd, 'e>(
+        var: Option<&VarType>,
+        function: &IfFunction,
+        source: &VariableValue,
+        index: usize,
+        property_id: PropertyIdRef,
+        references_from_non_custom_properties: &NonCustomReferenceMap<Vec<Arc<UnparsedValue>>>,
+        context: &mut Context<'a, 'b, 'c, 'd, 'e>,
+        lowlink: &mut usize,
+        self_ref: &mut bool,
+        non_custom_references: &mut ReferenceFlags,
+    ) {
+        // A dependency left on the stack above us belongs to our strongly connected component.
+        let in_cycle = |context: &Context, lowlink: usize, self_ref: bool| {
+            var.is_some() && (self_ref || lowlink < index || context.stack.last() != Some(&index))
+        };
+        for branch in function.branches.iter() {
+            visit_value_references(
+                var,
+                &branch.condition.references,
+                source,
+                index,
+                property_id,
+                references_from_non_custom_properties,
+                context,
+                lowlink,
+                self_ref,
+                non_custom_references,
+            );
+            if in_cycle(context, *lowlink, *self_ref) {
+                return;
+            }
+            if let Some(VarType::Custom(..)) = var {
+                // A `style()` test computes its value against this element's font.
+                let is_root = context.computed_context.is_root_element();
+                branch
+                    .condition
+                    .references
+                    .non_custom_references(is_root)
+                    .for_each_non_custom(is_root, |r| {
+                        visit_link(
+                            VarType::NonCustom(r),
+                            index,
+                            references_from_non_custom_properties,
+                            context,
+                            lowlink,
+                            self_ref,
+                        );
+                    });
+                if in_cycle(context, *lowlink, *self_ref) {
+                    return;
+                }
+            }
+            let (condition, _) =
+                branch.condition(source, &mut context.replacement_context(property_id));
+            let Some(condition) = condition else {
+                continue;
+            };
+            let mut queried = SmallVec::<[Name; 2]>::new();
+            condition.for_each_queried_property(&mut |name| queried.push(name.clone()));
+            for name in queried {
+                visit_link(
+                    VarType::Custom(name),
+                    index,
+                    references_from_non_custom_properties,
+                    context,
+                    lowlink,
+                    self_ref,
+                );
+            }
+            if in_cycle(context, *lowlink, *self_ref) {
+                return;
+            }
+            let computed_context = &*context.computed_context;
+            let subject = ElementStyleQuery::new(&computed_context.builder.substitution_functions);
+            if !condition.matches(
+                computed_context,
+                &subject,
+                &source.url_data,
+                context.attribute_tracker,
+            ) {
+                continue;
+            }
+            visit_value_references(
+                var,
+                &branch.value.references,
+                source,
+                index,
+                property_id,
+                references_from_non_custom_properties,
+                context,
+                lowlink,
+                self_ref,
+                non_custom_references,
+            );
+            return;
         }
     }
 
