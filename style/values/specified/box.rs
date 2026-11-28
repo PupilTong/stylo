@@ -128,11 +128,13 @@ fn is_display_grid_lanes_enabled() -> bool {
 }
 
 #[inline]
+#[cfg(not(feature = "lynx"))]
 fn is_display_ruby_enabled() -> bool {
     crate::pref!("layout.css.display-ruby.enabled", gecko = true)
 }
 
 #[inline]
+#[cfg(not(feature = "lynx"))]
 fn is_display_webkit_box_enabled() -> bool {
     crate::pref!("layout.css.display-webkit-box.enabled", gecko = true)
 }
@@ -264,6 +266,7 @@ impl Display {
     /// `block` and `flow` only where chrome rules are enabled.
     pub const Block: Self =
         Self(((DisplayOutside::Block as u16) << Self::OUTSIDE_SHIFT) | DisplayInside::Flow as u16);
+    #[cfg(not(feature = "lynx"))]
     pub const FlowRoot: Self = Self(
         ((DisplayOutside::Block as u16) << Self::OUTSIDE_SHIFT) | DisplayInside::FlowRoot as u16,
     );
@@ -531,13 +534,13 @@ impl Display {
                 Display::from3(DisplayOutside::Block, inside, self.is_list_item())
             },
             DisplayOutside::Block | DisplayOutside::None => *self,
-            #[cfg(not(feature = "lynx"))]
             _ => Display::Block,
         }
     }
 
     /// Convert this display into an equivalent inline-outside display.
     /// https://drafts.csswg.org/css-display/#inlinify
+    #[cfg(not(feature = "lynx"))]
     pub fn inlinify(&self) -> Self {
         match self.outside() {
             DisplayOutside::Block => {
@@ -644,11 +647,17 @@ impl DisplayKeyword {
             "table-row" => Full(Display::TableRow),
             #[cfg(not(feature = "lynx"))]
             "table-cell" => Full(Display::TableCell),
+            #[cfg(not(feature = "lynx"))]
             "ruby-base" if is_display_ruby_enabled() => Full(Display::RubyBase),
+            #[cfg(not(feature = "lynx"))]
             "ruby-base-container" if is_display_ruby_enabled() => Full(Display::RubyBaseContainer),
+            #[cfg(not(feature = "lynx"))]
             "ruby-text" if is_display_ruby_enabled() => Full(Display::RubyText),
+            #[cfg(not(feature = "lynx"))]
             "ruby-text-container" if is_display_ruby_enabled() => Full(Display::RubyTextContainer),
+            #[cfg(not(feature = "lynx"))]
             "-webkit-box" if is_display_webkit_box_enabled() => Full(Display::WebkitBox),
+            #[cfg(not(feature = "lynx"))]
             "-webkit-inline-box" if is_display_webkit_box_enabled() => Full(Display::WebkitInlineBox),
 
             /// <display-outside> = block | inline | run-in
@@ -684,6 +693,7 @@ impl DisplayKeyword {
             "grid" => Inside(DisplayInside::Grid),
             #[cfg(not(feature = "lynx"))]
             "grid-lanes" if is_display_grid_lanes_enabled() => Inside(DisplayInside::GridLanes),
+            #[cfg(not(feature = "lynx"))]
             "ruby" if is_display_ruby_enabled() => Inside(DisplayInside::Ruby),
         })
     }
@@ -898,6 +908,7 @@ impl Parse for BaselineShift {
 
 /// Whether to enable the modern `<baseline-metric>` values which didn't exist in the
 /// CSS2 grammar of the `vertical-align` property.
+#[cfg(not(feature = "lynx"))]
 fn modern_baseline_metrics_enabled(_: &ParserContext) -> bool {
     crate::pref!("layout.css.baseline-metric.modern.enabled", gecko = true)
 }
@@ -931,9 +942,11 @@ pub enum DominantBaseline {
     #[parse(aliases = "text-after-edge")]
     TextBottom,
     /// Use the alphabetic baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Alphabetic,
     /// Use the ideographic-under baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Ideographic,
     /// In general, use the x-middle baselines; except under text-orientation: upright
@@ -941,12 +954,15 @@ pub enum DominantBaseline {
     /// the central baseline instead.
     Middle,
     /// Use the central baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Central,
     /// Use the math baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Mathematical,
     /// Use the hanging baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Hanging,
     /// Use the text-over baseline.
@@ -980,9 +996,11 @@ pub enum AlignmentBaseline {
     /// Use the text-under baseline.
     TextBottom,
     /// Use the alphabetic baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Alphabetic,
     /// Use the ideographic-under baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Ideographic,
     /// In general, use the x-middle baselines; except under text-orientation: upright
@@ -990,12 +1008,15 @@ pub enum AlignmentBaseline {
     /// the central baseline instead.
     Middle,
     /// Use the central baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Central,
     /// Use the math baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Mathematical,
     /// Use the hanging baseline.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "modern_baseline_metrics_enabled")]
     Hanging,
     /// Use the text-over baseline.

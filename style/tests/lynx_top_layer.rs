@@ -32,7 +32,7 @@ use style::properties::{
 };
 use style::queries::values::PrefersColorScheme;
 use style::rule_cache::RuleCacheConditions;
-use style::rule_tree::{CascadeLevel, CascadeOrigin, RuleCascadeFlags, StyleSource};
+use style::rule_tree::{CascadeLevel, CascadeOrigin, RuleCascadeFlags, StyleSourceBorrow};
 use style::servo::media_features::PointerCapabilities;
 use style::shared_lock::{Locked, SharedRwLock, StylesheetGuards};
 use style::stylesheets::layer_rule::LayerOrder;
@@ -73,16 +73,24 @@ impl FontMetricsProvider for TestFontMetricsProvider {
 
 fn device(scheme: PrefersColorScheme) -> Device {
     Device::new(
-        MediaType::screen(),
-        QuirksMode::NoQuirks,
-        Size2D::<f32, CSSPixel>::new(800.0, 600.0),
-        Size2D::<f32, DevicePixel>::new(800.0, 600.0),
-        Scale::<f32, CSSPixel, DevicePixel>::new(1.0),
-        Box::new(TestFontMetricsProvider),
         ComputedValues::initial_values_with_font_override(style_structs::Font::initial_values()),
-        scheme,
-        PointerCapabilities::default(),
-        PointerCapabilities::default(),
+        Box::new(TestFontMetricsProvider),
+        "Submit".into(),
+        (0, 0),
+        style::device::servo::MediaData {
+            media_type: MediaType::screen(),
+            viewport_size: Size2D::<f32, CSSPixel>::new(800.0, 600.0),
+            device_size: Size2D::<f32, DevicePixel>::new(800.0, 600.0),
+            device_pixel_ratio: Scale::<f32, CSSPixel, DevicePixel>::new(1.0),
+            quirks_mode: QuirksMode::NoQuirks,
+            prefers_color_scheme: scheme,
+            prefers_contrast: style::queries::values::PrefersContrast::NoPreference,
+            prefers_reduced_motion: style::queries::values::PrefersReducedMotion::NoPreference,
+            prefers_reduced_transparency:
+                style::queries::values::PrefersReducedTransparency::NoPreference,
+            primary_pointer_capabilities: PointerCapabilities::default(),
+            all_pointer_capabilities: PointerCapabilities::default(),
+        },
     )
 }
 
@@ -140,7 +148,7 @@ fn style(origin: Origin, scheme: PrefersColorScheme, declarations: &str) -> Arc<
     let guard = lock.read();
     let guards = StylesheetGuards::same(&guard);
     let rules = stylist.rule_tree().insert_ordered_rules(std::iter::once((
-        StyleSource::from_declarations(block),
+        StyleSourceBorrow::from_declarations(block.borrow_arc()),
         style::applicable_declarations::CascadePriority::new(
             level,
             LayerOrder::root(),

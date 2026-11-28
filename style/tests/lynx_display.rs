@@ -4,10 +4,10 @@
 
 use cssparser::Parser as CssParser;
 use style::context::QuirksMode;
-use style::custom_properties::AttrTaint;
 use style::parser::{Parse, ParserContext};
 use style::properties::{longhands, style_structs, ComputedValues};
 use style::stylesheets::{Origin, UrlExtraData};
+use style::substitution::AttrTaint;
 use style::values::specified::box_::{Display, DisplayInside, DisplayOutside};
 use style_traits::{ParsingMode, ToCss};
 

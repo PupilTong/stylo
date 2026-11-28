@@ -5,7 +5,6 @@
 use cssparser::Parser as CssParser;
 use euclid::{Scale, Size2D};
 use style::context::QuirksMode;
-use style::custom_properties::AttrTaint;
 use style::device::servo::FontMetricsProvider;
 use style::font_metrics::FontMetrics;
 use style::media_queries::MediaType;
@@ -14,6 +13,7 @@ use style::properties::{style_structs, ComputedValues};
 use style::queries::values::PrefersColorScheme;
 use style::servo::media_features::PointerCapabilities;
 use style::stylesheets::{Origin, UrlExtraData};
+use style::substitution::AttrTaint;
 use style::values::computed::font::GenericFontFamily;
 use style::values::computed::{CSSPixelLength, Context, ToComputedValue};
 use style::values::specified::font::QueryFontMetricsFlags;
@@ -67,16 +67,24 @@ fn test_device(width: f32) -> style::device::Device {
     let default_values =
         ComputedValues::initial_values_with_font_override(style_structs::Font::initial_values());
     style::device::Device::new(
-        MediaType::screen(),
-        QuirksMode::NoQuirks,
-        Size2D::<f32, CSSPixel>::new(width, 667.0),
-        Size2D::<f32, DevicePixel>::new(width * 2.0, 1334.0),
-        Scale::<f32, CSSPixel, DevicePixel>::new(2.0),
-        Box::new(TestFontMetricsProvider),
         default_values,
-        PrefersColorScheme::Light,
-        PointerCapabilities::default(),
-        PointerCapabilities::default(),
+        Box::new(TestFontMetricsProvider),
+        "Submit".into(),
+        (0, 0),
+        style::device::servo::MediaData {
+            media_type: MediaType::screen(),
+            viewport_size: Size2D::<f32, CSSPixel>::new(width, 667.0),
+            device_size: Size2D::<f32, DevicePixel>::new(width * 2.0, 1334.0),
+            device_pixel_ratio: Scale::<f32, CSSPixel, DevicePixel>::new(2.0),
+            quirks_mode: QuirksMode::NoQuirks,
+            prefers_color_scheme: PrefersColorScheme::Light,
+            prefers_contrast: style::queries::values::PrefersContrast::NoPreference,
+            prefers_reduced_motion: style::queries::values::PrefersReducedMotion::NoPreference,
+            prefers_reduced_transparency:
+                style::queries::values::PrefersReducedTransparency::NoPreference,
+            primary_pointer_capabilities: PointerCapabilities::default(),
+            all_pointer_capabilities: PointerCapabilities::default(),
+        },
     )
 }
 

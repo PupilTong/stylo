@@ -1248,7 +1248,8 @@ impl CalcNode {
                     })
                 },
                 MathFunction::Random => {
-                    if !crate::pref!("layout.css.random.enabled") {
+                    // css-values-5 `random()` is not part of the `lynx` grammar.
+                    if cfg!(feature = "lynx") || !crate::pref!("layout.css.random.enabled") {
                         return Err(ParseError::custom(StyleParseErrorKind::UnspecifiedError));
                     }
 

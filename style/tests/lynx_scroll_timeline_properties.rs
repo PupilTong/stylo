@@ -8,7 +8,6 @@
 
 use cssparser::Parser as CssParser;
 use style::context::QuirksMode;
-use style::custom_properties::AttrTaint;
 use style::parser::{Parse, ParserContext};
 use style::properties::declaration_block::{parse_one_declaration_into, parse_style_attribute};
 use style::properties::{
@@ -16,6 +15,7 @@ use style::properties::{
     PropertyDeclarationBlock, PropertyDeclarationId, PropertyId, SourcePropertyDeclaration,
 };
 use style::stylesheets::{CssRuleType, Origin, UrlExtraData};
+use style::substitution::AttrTaint;
 use style::values::generics::position::TreeScoped;
 use style::values::specified::animation::TimelineIdent;
 use style::values::specified::position::{ScopedName, ScopedNameList};

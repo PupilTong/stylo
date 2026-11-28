@@ -97,6 +97,9 @@
 "layout.css.writing-mode.sideways.enabled" = false
 "layout.css.writing-mode.text-orientation.enabled" = false
 "layout.css.zoom.enabled" = false
+# Gates the properties the `lynx` series ports from Gecko-only to Servo; the
+# `lynx` feature enables them regardless.
+"layout.unimplemented" = false
 # Negative means auto, 0 disables the thread-pool (main-thread styling),
 # other numbers override as specified.
 "layout.threads" = -1

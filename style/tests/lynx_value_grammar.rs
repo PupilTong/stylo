@@ -140,6 +140,15 @@ fn length_and_angle_units_are_the_documented_subset() {
 }
 
 #[test]
+fn random_is_not_a_math_function() {
+    // Upstream enables css-values-5 `random()` by default; the `lynx` grammar
+    // keeps it out.
+    rejects("width", &["random(1px, 2px)", "calc(random(1px, 2px) * 2)"]);
+    rejects("opacity", &["random(0, 1)"]);
+    accepts("width", &["calc(1px * 2)"]);
+}
+
+#[test]
 fn typography_grammars() {
     accepts(
         "font-size",
@@ -822,23 +831,31 @@ fn test_device() -> style::device::Device {
     let default_values =
         ComputedValues::initial_values_with_font_override(style_structs::Font::initial_values());
     style::device::Device::new(
-        MediaType::screen(),
-        QuirksMode::NoQuirks,
-        Size2D::<f32, CSSPixel>::new(375.0, 667.0),
-        Size2D::<f32, DevicePixel>::new(750.0, 1334.0),
-        Scale::<f32, CSSPixel, DevicePixel>::new(2.0),
-        Box::new(TestFontMetricsProvider),
         default_values,
-        PrefersColorScheme::Light,
-        PointerCapabilities::default(),
-        PointerCapabilities::default(),
+        Box::new(TestFontMetricsProvider),
+        "Submit".into(),
+        (0, 0),
+        style::device::servo::MediaData {
+            media_type: MediaType::screen(),
+            viewport_size: Size2D::<f32, CSSPixel>::new(375.0, 667.0),
+            device_size: Size2D::<f32, DevicePixel>::new(750.0, 1334.0),
+            device_pixel_ratio: Scale::<f32, CSSPixel, DevicePixel>::new(2.0),
+            quirks_mode: QuirksMode::NoQuirks,
+            prefers_color_scheme: PrefersColorScheme::Light,
+            prefers_contrast: style::queries::values::PrefersContrast::NoPreference,
+            prefers_reduced_motion: style::queries::values::PrefersReducedMotion::NoPreference,
+            prefers_reduced_transparency:
+                style::queries::values::PrefersReducedTransparency::NoPreference,
+            primary_pointer_capabilities: PointerCapabilities::default(),
+            all_pointer_capabilities: PointerCapabilities::default(),
+        },
     )
 }
 
-fn parse_fit_tolerance(css: &str) -> Result<style::values::specified::FitTolerance, ()> {
+fn parse_fit_tolerance(css: &str) -> Result<style::values::specified::length::FitTolerance, ()> {
     use cssparser::Parser as CssParser;
-    use style::custom_properties::AttrTaint;
     use style::parser::{Parse, ParserContext};
+    use style::substitution::AttrTaint;
 
     let url_data = url_data();
     let context = ParserContext::new(
@@ -854,7 +871,9 @@ fn parse_fit_tolerance(css: &str) -> Result<style::values::specified::FitToleran
     );
     let mut parser = CssParser::new(css);
     parser
-        .parse_entirely(|input| style::values::specified::FitTolerance::parse(&context, input))
+        .parse_entirely(|input| {
+            style::values::specified::length::FitTolerance::parse(&context, input)
+        })
         .map_err(|_| ())
 }
 
@@ -874,8 +893,8 @@ fn fit_tolerance_round_trips_through_serialization() {
 #[test]
 fn fit_tolerance_keeps_its_keywords_at_computed_value_time() {
     use style::values::computed::ToComputedValue;
-    use style::values::computed::{Context, FitTolerance as ComputedFitTolerance};
-    use style::values::specified::FitTolerance as SpecifiedFitTolerance;
+    use style::values::computed::{Context, length::FitTolerance as ComputedFitTolerance};
+    use style::values::specified::length::FitTolerance as SpecifiedFitTolerance;
 
     let device = test_device();
     Context::for_media_query_evaluation(&device, QuirksMode::NoQuirks, |context| {

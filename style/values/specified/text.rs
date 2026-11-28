@@ -345,7 +345,11 @@ bitflags! {
         const COLOR_OVERRIDE = 1 << 7;
 
         /// Flags that can be mixed.
+        #[cfg(not(feature = "lynx"))]
         const MIXED_FLAGS = Self::UNDERLINE.0 | Self::OVERLINE.0 | Self::LINE_THROUGH.0 | Self::BLINK.0;
+        /// Flags that can be mixed.
+        #[cfg(feature = "lynx")]
+        const MIXED_FLAGS = Self::UNDERLINE.0 | Self::LINE_THROUGH.0;
     }
 }
 
@@ -865,6 +869,7 @@ impl TextEmphasisPosition {
     }
 }
 
+#[cfg(not(feature = "lynx"))]
 fn word_break_break_word_enabled(_: &ParserContext) -> bool {
     crate::pref!("layout.css.word-break.break-word.enabled", gecko = true)
 }
@@ -895,6 +900,7 @@ pub enum WordBreak {
     ///
     /// Specifying `word-break: break-word` makes `overflow-wrap` behave as
     /// `anywhere`, and `word-break` behave like `normal`.
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "word_break_break_word_enabled")]
     BreakWord,
 }
@@ -1901,6 +1907,7 @@ pub enum TextDecorationStyle {
 /// Max valid value for TextDecorationStyle, see above.
 pub const MAX_LINE_STYLE: i32 = 5;
 
+#[cfg(not(feature = "lynx"))]
 fn white_space_collapse_preserve_spaces_enabled(_: &ParserContext) -> bool {
     crate::pref!(
         "layout.css.white-space-collapse.preserve-spaces.enabled",
@@ -1936,6 +1943,7 @@ pub enum WhiteSpaceCollapse {
     Preserve,
     PreserveBreaks,
     BreakSpaces,
+    #[cfg(not(feature = "lynx"))]
     #[parse(condition = "white_space_collapse_preserve_spaces_enabled")]
     #[cfg_attr(feature = "gecko", parse(aliases = "-moz-pre-space"))]
     PreserveSpaces,
