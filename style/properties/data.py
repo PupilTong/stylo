@@ -924,7 +924,6 @@ LYNX_INTERNAL_LONGHANDS = frozenset(
         "rotate",
         "scale",
         "text-orientation",
-        "transform-style",
         "translate",
         "writing-mode",
         "zoom",
