@@ -67,11 +67,10 @@ const NON_LYNX_UPSTREAM_PROPERTIES: &[&str] = &[
     "padding-block",
     // Effects / misc not in the Lynx property set. `backdrop-filter` is NOT
     // here: lynx-vello exposes it as a W3C filter-effects-2 value-add over
-    // Lynx's own surface (see lynx_supported_properties).
+    // Lynx's own surface (see lynx_supported_properties). css-transforms-2's
+    // `backface-visibility`, `perspective-origin` and `transform-style` are
+    // not here either: they are author properties under the `lynx` feature.
     "mix-blend-mode",
-    "backface-visibility",
-    "perspective-origin",
-    "transform-style",
     "isolation",
     "appearance",
     "zoom",

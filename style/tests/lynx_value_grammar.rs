@@ -678,6 +678,63 @@ fn transform_cursor_and_timing_grammars() {
 }
 
 #[test]
+fn css_transforms_2_keywords_and_positions() {
+    // css-transforms-2 `transform-style: flat | preserve-3d`.
+    for value in ["flat", "preserve-3d"] {
+        assert_eq!(serialized("transform-style", value), value);
+    }
+    rejects(
+        "transform-style",
+        &["auto", "preserve3d", "flat preserve-3d"],
+    );
+
+    // css-transforms-2 `backface-visibility: visible | hidden`.
+    for value in ["visible", "hidden"] {
+        assert_eq!(serialized("backface-visibility", value), value);
+    }
+    rejects("backface-visibility", &["collapse", "visible hidden"]);
+
+    // css-transforms-2 `perspective-origin: <position>`: one, two or four
+    // values, a missing axis serialized as `center`. Lengths follow the
+    // `lynx` length grammar, so `rpx` parses and `cm` does not.
+    for (value, serialization) in [
+        ("center", "center center"),
+        ("left", "left center"),
+        ("top", "center top"),
+        ("10px", "10px center"),
+        ("25%", "25% center"),
+        ("left top", "left top"),
+        ("top left", "left top"),
+        ("right bottom", "right bottom"),
+        ("center top", "center top"),
+        ("10px 20px", "10px 20px"),
+        ("25% 75%", "25% 75%"),
+        ("10px 75%", "10px 75%"),
+        ("left 20px", "left 20px"),
+        ("25% bottom", "25% bottom"),
+        ("10rpx 20px", "10rpx 20px"),
+        ("right 10px bottom 20%", "right 10px bottom 20%"),
+    ] {
+        assert_eq!(
+            serialized("perspective-origin", value),
+            serialization,
+            "`perspective-origin: {value}`"
+        );
+    }
+    rejects(
+        "perspective-origin",
+        &[
+            "auto",
+            "left top 10px",
+            "left 10px top",
+            "10px left",
+            "top bottom",
+            "1cm 2px",
+        ],
+    );
+}
+
+#[test]
 fn grid_and_lynx_layout_grammars() {
     accepts(
         "grid-column-start",
