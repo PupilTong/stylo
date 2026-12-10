@@ -397,12 +397,14 @@ where
             &mut self.context.thread_local.tree_counting_caches,
         );
 
+        let forced_colors = self.context.shared.stylist.device().forced_colors();
         self.context.thread_local.rule_cache.insert_if_possible(
             &self.context.shared.guards,
             &values,
             pseudo,
             &inputs,
             &conditions,
+            !forced_colors.is_active(),
         );
 
         ResolvedStyle(values)

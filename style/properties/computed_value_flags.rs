@@ -189,6 +189,23 @@ impl ComputedValueFlags {
         Self::USES_SIBLING_COUNT | Self::USES_SIBLING_INDEX
     }
 
+    #[inline]
+    pub(crate) fn rule_cache_copied_flags() -> Self {
+        Self::HAS_AUTHOR_OR_USER_SPECIFIED_BORDER_BACKGROUND
+            | Self::HAS_AUTHOR_OR_USER_SPECIFIED_GRID_AUTO_FLOW
+            | Self::DEPENDS_ON_SELF_FONT_METRICS
+            | Self::DEPENDS_ON_INHERITED_FONT_METRICS
+            | Self::IS_IN_APPEARANCE_BASE_SUBTREE
+            | Self::USES_CONTAINER_UNITS
+            | Self::USES_VIEWPORT_UNITS
+            | Self::USES_FONT_OR_WM_RELATIVE_UNITS
+            | Self::DEPENDS_ON_CONTAINER_STYLE_QUERY
+            | Self::USES_SIBLING_COUNT
+            | Self::USES_SIBLING_INDEX
+            | Self::USES_VISITED_DEPENDENT_PROPERTIES
+            | Self::USES_ELEMENT_SCOPED_RANDOM
+    }
+
     /// Returns the flags that are always propagated to descendants.
     ///
     /// See StyleAdjuster::set_bits and StyleBuilder.

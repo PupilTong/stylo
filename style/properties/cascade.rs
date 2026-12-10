@@ -345,6 +345,8 @@ where
     let mut shorthand_cache = ShorthandsWithPropertyReferencesCache::default();
     let mut attribute_tracker = AttributeTracker::new(element_context);
 
+    let mut reapply = None;
+    let inherited_and_reapply;
     let properties_to_apply = match cascade_mode {
         CascadeMode::Visited { unvisited_context } => {
             context.builder.substitution_functions =
@@ -382,13 +384,20 @@ where
                 &mut attribute_tracker,
             );
 
-            using_cached_reset_properties =
-                cascade.try_to_use_cached_reset_properties(&mut context, rule_cache, guards);
+            reapply = cascade.try_to_use_cached_reset_properties(&mut context, rule_cache, guards);
+            using_cached_reset_properties = reapply.is_some();
 
-            if using_cached_reset_properties {
-                LonghandIdSet::late_group_only_inherited()
-            } else {
-                LonghandIdSet::late_group()
+            match reapply {
+                None => LonghandIdSet::late_group(),
+                Some(ref longhands) if longhands.is_empty() => {
+                    LonghandIdSet::late_group_only_inherited()
+                },
+                Some(ref longhands) => {
+                    let mut set = *LonghandIdSet::late_group_only_inherited();
+                    set.insert_all(longhands);
+                    inherited_and_reapply = set;
+                    &inherited_and_reapply
+                },
             }
         },
     };
@@ -400,6 +409,7 @@ where
         properties_to_apply,
         &mut attribute_tracker,
     );
+    debug_assert!(reapply.is_none_or(|longhands| cascade.seen.longhands.contains_all(&longhands)));
 
     context.builder.attribute_references = attribute_tracker.finalize();
 
@@ -1300,15 +1310,14 @@ impl<'a> Cascade<'a> {
         context: &mut computed::Context<'a>,
         cache: Option<&'a RuleCache>,
         guards: &StylesheetGuards,
-    ) -> bool {
-        let style = match self.first_line_reparenting {
-            FirstLineReparenting::Yes { style_to_reparent } => style_to_reparent,
+    ) -> Option<LonghandIdSet> {
+        let (style, reapply) = match self.first_line_reparenting {
+            FirstLineReparenting::Yes { style_to_reparent } => {
+                (style_to_reparent, LonghandIdSet::new())
+            },
             FirstLineReparenting::No => {
-                let Some(cache) = cache else { return false };
-                let Some(style) = cache.find(guards, context) else {
-                    return false;
-                };
-                style
+                let hit = cache?.find(guards, context)?;
+                (hit.style, hit.reapply)
             },
         };
 
@@ -1325,22 +1334,11 @@ impl<'a> Cascade<'a> {
         // style specified viewport units / used font-relative lengths, this one
         // would as well.  It matches the same rules, so it is the right thing
         // to do anyways, even if it's only used on inherited properties.
-        let bits_to_copy = ComputedValueFlags::HAS_AUTHOR_OR_USER_SPECIFIED_BORDER_BACKGROUND
-            | ComputedValueFlags::HAS_AUTHOR_OR_USER_SPECIFIED_GRID_AUTO_FLOW
-            | ComputedValueFlags::DEPENDS_ON_SELF_FONT_METRICS
-            | ComputedValueFlags::DEPENDS_ON_INHERITED_FONT_METRICS
-            | ComputedValueFlags::IS_IN_APPEARANCE_BASE_SUBTREE
-            | ComputedValueFlags::USES_CONTAINER_UNITS
-            | ComputedValueFlags::USES_VIEWPORT_UNITS
-            | ComputedValueFlags::USES_FONT_OR_WM_RELATIVE_UNITS
-            | ComputedValueFlags::DEPENDS_ON_CONTAINER_STYLE_QUERY
-            | ComputedValueFlags::USES_SIBLING_COUNT
-            | ComputedValueFlags::USES_SIBLING_INDEX
-            | ComputedValueFlags::USES_VISITED_DEPENDENT_PROPERTIES
-            | ComputedValueFlags::USES_ELEMENT_SCOPED_RANDOM;
-        context.builder.add_flags(style.flags & bits_to_copy);
+        context
+            .builder
+            .add_flags(style.flags & ComputedValueFlags::rule_cache_copied_flags());
 
-        true
+        Some(reapply)
     }
 
     /// The initial font depends on the current lang group so we may need to

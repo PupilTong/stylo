@@ -1559,7 +1559,7 @@ impl Stylist {
         // computed value is still "contents").
         //
         // FIXME(emilio): We should assert that it holds if pseudo.is_none()!
-        properties::cascade::<E>(
+        let style = properties::cascade::<E>(
             self,
             pseudo.or_else(|| {
                 implemented_pseudo = element.unwrap().implemented_pseudo_element();
@@ -1578,7 +1578,27 @@ impl Stylist {
             rule_cache_conditions,
             element,
             tree_counting_caches,
-        )
+        );
+
+        #[cfg(all(debug_assertions, feature = "servo"))]
+        if rule_cache.is_some() && crate::rule_cache::verification_enabled() {
+            let uncached = self.cascade_style_and_visited(
+                element,
+                pseudo,
+                inputs,
+                guards,
+                parent_style,
+                layout_parent_style,
+                first_line_reparenting,
+                try_tactic,
+                None,
+                &mut RuleCacheConditions::default(),
+                tree_counting_caches,
+            );
+            crate::rule_cache::verify_against_uncached(&element, &style, &uncached);
+        }
+
+        style
     }
 
     /// Computes the cascade inputs for a lazily-cascaded pseudo-element.

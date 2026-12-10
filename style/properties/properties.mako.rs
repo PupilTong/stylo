@@ -2852,6 +2852,28 @@ pub(crate) fn all_inherited_style_structs_equal(old: &ComputedValues, new: &Comp
     % endfor
     true
 }
+
+#[cfg(debug_assertions)]
+pub(crate) fn differing_style_structs(
+    old: &ComputedValues,
+    new: &ComputedValues,
+) -> Vec<(&'static str, LonghandIdSet)> {
+    let mut differing = Vec::new();
+    % for style_struct in data.active_style_structs():
+    if old.${style_struct.ident} != new.${style_struct.ident} {
+        let mut longhands = LonghandIdSet::new();
+        % for longhand in style_struct.longhands:
+        % if not longhand.logical:
+        if old.${style_struct.ident}.${longhand.ident} != new.${style_struct.ident}.${longhand.ident} {
+            longhands.insert(LonghandId::${longhand.camel_case});
+        }
+        % endif
+        % endfor
+        differing.push(("${style_struct.name}", longhands));
+    }
+    % endfor
+    differing
+}
 % endif
 
 ## Descriptor types for @-rules like @font-face and @counter-style.

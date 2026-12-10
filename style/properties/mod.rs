@@ -1455,6 +1455,14 @@ impl<Id: IndexedId, const W: usize> IdSet<Id, W> {
         }
     }
 
+    /// Insert all the given ids into the set.
+    #[inline]
+    pub fn insert_all(&mut self, other: &Self) {
+        for (self_cell, other_cell) in self.storage.iter_mut().zip(other.storage.iter()) {
+            *self_cell |= *other_cell;
+        }
+    }
+
     /// Clear all bits
     #[inline]
     pub fn clear(&mut self) {
