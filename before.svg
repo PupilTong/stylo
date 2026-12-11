@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="973" viewBox="0 0 1200 973" font-family="sans-serif">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker>
+<marker id="arrow-red" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 z" fill="#d1242f"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="973" fill="#ffffff"/>
+<text x="20.0" y="32.0" font-size="19" fill="#0b1f33" font-weight="bold"><tspan>Before (lynx, 45d219919): an element whose style attribute declares a reset longhand is keyed on its own node</tspan></text>
+<text x="20.0" y="54.0" font-size="13" fill="#24292f"><tspan>Example: the colorful-view rules of </tspan><tspan font-family="monospace" font-size="12.22">style/tests/lynx_rule_cache.rs</tspan><tspan>. E1 (</tspan><tspan font-family="monospace" font-size="12.22">background-color: red</tspan><tspan>) is cascaded first, then E2 (</tspan><tspan font-family="monospace" font-size="12.22">background-color: blue</tspan><tspan>).</tspan></text>
+<rect x="20.0" y="70.0" width="470.0" height="389.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="32.0" y="92.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Rule tree of E1 and E2 (leaves at the top)</tspan></text>
+<rect x="510.0" y="70.0" width="670.0" height="389.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="522.0" y="92.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Key walk: </tspan><tspan font-family="monospace" font-size="13.63">RuleCache::get_rule_node_for_cache(guards, rules)</tspan></text>
+<rect x="36.0" y="106.0" width="205.0" height="71.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="46.0" y="128.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>E1: style attribute</tspan></text>
+<text x="46.0" y="147.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color: red</tspan></text>
+<text x="46.0" y="165.0" font-size="13" fill="#24292f"><tspan>one block per element</tspan></text>
+<rect x="269.0" y="106.0" width="205.0" height="71.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="279.0" y="128.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>E2: style attribute</tspan></text>
+<text x="279.0" y="147.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color: blue</tspan></text>
+<text x="279.0" y="165.0" font-size="13" fill="#24292f"><tspan>one block per element</tspan></text>
+<circle cx="474.0" cy="106.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="474.0" y="110.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">A</text>
+<polyline points="138.5,177.0 138.5,223.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="371.5,177.0 371.5,223.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="193.2" y="205.0" font-size="12" fill="#1f2328"><tspan>walk: </tspan><tspan font-family="monospace" font-size="11.28">node.parent()</tspan></text>
+<rect x="36.0" y="223.0" width="438.0" height="53.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="245.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>author rule node (shared by E1 and E2)</tspan></text>
+<text x="46.0" y="264.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">width: 15%; height: 20%; margin: 1px; padding: 1px</tspan></text>
+<polyline points="255.0,276.0 255.0,304.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="36.0" y="304.0" width="438.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="326.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>UA rule node (shared)</tspan></text>
+<text x="46.0" y="345.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">border-width: 0; border-style: solid;</tspan></text>
+<text x="46.0" y="363.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">position: relative; overflow: clip; min-width: 0</tspan></text>
+<polyline points="255.0,375.0 255.0,399.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="215.0" y="399.0" width="80.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="225.0" y="421.0" font-size="13" fill="#24292f"><tspan>root</tspan></text>
+<rect x="566.0" y="106.0" width="520.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="576.0" y="128.0" font-size="13" fill="#24292f"><tspan>Start: </tspan><tspan font-family="monospace" font-size="12.22">node</tspan><tspan> = the leaf of the element's rule path</tspan></text>
+<polyline points="826.0,140.0 826.0,160.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="566.0" y="160.0" width="520.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="576.0" y="182.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Test 1</tspan></text>
+<text x="576.0" y="201.0" font-size="13" fill="#24292f"><tspan>Is </tspan><tspan font-family="monospace" font-size="12.22">node</tspan><tspan> at an animation level, at the PresHints origin,</tspan></text>
+<text x="576.0" y="219.0" font-size="13" fill="#24292f"><tspan>or in the style-attribute layer?</tspan></text>
+<polyline points="826.0,231.0 826.0,257.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="834.0" y="249.0" font-size="12" fill="#1f2328"><tspan>yes</tspan></text>
+<rect x="566.0" y="257.0" width="520.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="576.0" y="279.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Test 2</tspan></text>
+<text x="576.0" y="298.0" font-size="13" fill="#24292f"><tspan>Does the node's block declare a reset longhand?</tspan></text>
+<text x="576.0" y="316.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">decls.contains_any_reset()</tspan></text>
+<polyline points="826.0,328.0 826.0,354.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="834.0" y="346.0" font-size="12" fill="#1f2328"><tspan>yes</tspan></text>
+<rect x="566.0" y="354.0" width="520.0" height="89.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="576.0" y="376.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Stop: the key is </tspan><tspan font-family="monospace" font-size="12.69">node</tspan></text>
+<text x="576.0" y="395.0" font-size="13" fill="#24292f"><tspan>E2: the node is in the style-attribute layer, and</tspan></text>
+<text x="576.0" y="413.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color</tspan><tspan> is a reset longhand, so the key is</tspan></text>
+<text x="576.0" y="431.0" font-size="13" fill="#24292f"><tspan>E2's own style attribute node.</tspan></text>
+<circle cx="1086.0" cy="354.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1086.0" y="358.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">A</text>
+<polyline points="1086.0,195.5 1126.0,195.5 1126.0,398.5 1086.0,398.5" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1094.0" y="188.5" font-size="12" fill="#1f2328"><tspan>no</tspan></text>
+<polyline points="566.0,292.5 536.0,292.5 536.0,195.5 566.0,195.5" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="544.0" y="249.0" font-size="12" fill="#1f2328"><tspan>no: </tspan><tspan font-family="monospace" font-size="11.28">node = node.parent()</tspan><tspan>, test again</tspan></text>
+<rect x="20.0" y="479.0" width="470.0" height="434.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="32.0" y="501.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan font-family="monospace" font-size="13.63">RuleCache.map</tspan><tspan> after E1 and E2</tspan></text>
+<rect x="510.0" y="479.0" width="670.0" height="434.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="522.0" y="501.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Cascade of E2: </tspan><tspan font-family="monospace" font-size="13.63">apply_declarations</tspan><tspan> (</tspan><tspan font-family="monospace" font-size="13.63">style/properties/cascade.rs</tspan><tspan>)</tspan></text>
+<rect x="36.0" y="515.0" width="438.0" height="52.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="537.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">FxHashMap&lt;StrongRuleNode,</tspan></text>
+<text x="56.0" y="555.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">SmallVec&lt;[(CachedConditions, Arc&lt;ComputedValues&gt;); 1]&gt;&gt;</tspan></text>
+<rect x="36.0" y="581.0" width="438.0" height="107.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="46.0" y="603.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>one key and one entry per element</tspan></text>
+<text x="46.0" y="622.0" font-size="13" fill="#24292f"><tspan>E1's style attribute node → [(conditions, E1's values)]</tspan></text>
+<text x="46.0" y="640.0" font-size="13" fill="#24292f"><tspan>E2's style attribute node → [(conditions, E2's values)]</tspan></text>
+<text x="46.0" y="658.0" font-size="13" fill="#24292f"><tspan>No other element's walk ends at these nodes, so these</tspan></text>
+<text x="46.0" y="676.0" font-size="13" fill="#24292f"><tspan>entries are never found. Entries per key are not limited.</tspan></text>
+<circle cx="474.0" cy="581.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="474.0" y="585.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">C</text>
+<rect x="36.0" y="702.0" width="438.0" height="89.0" rx="6" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="46.0" y="724.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan font-family="monospace" font-size="12.69">CachedConditions</tspan></text>
+<text x="46.0" y="743.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">font_size</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">line_height</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">color_scheme</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">writing_mode</tspan><tspan>;</tspan></text>
+<text x="46.0" y="761.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">matches()</tspan><tspan> also compares effective zoom and the</tspan></text>
+<text x="46.0" y="779.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">IS_IN_APPEARANCE_BASE_SUBTREE</tspan><tspan> flag</tspan></text>
+<rect x="526.0" y="515.0" width="638.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="536.0" y="537.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">apply_custom_and_prioritary_properties</tspan><tspan>: custom properties, </tspan><tspan font-family="monospace" font-size="12.22">font-size</tspan><tspan>, …</tspan></text>
+<polyline points="845.0,549.0 845.0,563.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="563.0" width="638.0" height="52.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="585.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">try_to_use_cached_reset_properties</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.22">RuleCache::find</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.22">map.get(E2's node)</tspan></text>
+<text x="536.0" y="603.0" font-size="13" fill="#24292f"><tspan>finds nothing; returns </tspan><tspan font-family="monospace" font-size="12.22">false</tspan></text>
+<circle cx="1164.0" cy="563.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="567.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">B</text>
+<polyline points="845.0,615.0 845.0,629.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="629.0" width="638.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="536.0" y="651.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">properties_to_apply = LonghandIdSet::late_group()</tspan><tspan>: every non-prioritary longhand</tspan></text>
+<polyline points="845.0,663.0 845.0,677.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="677.0" width="638.0" height="88.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="699.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">apply_non_prioritary_properties</tspan><tspan> cascades every reset longhand of the UA,</tspan></text>
+<text x="536.0" y="717.0" font-size="13" fill="#24292f"><tspan>author and style-attribute rules again. The first write to a reset struct</tspan></text>
+<text x="536.0" y="735.0" font-size="13" fill="#24292f"><tspan>clones it (</tspan><tspan font-family="monospace" font-size="12.22">StyleStructRef::mutate</tspan><tspan>): Border, Box, Position, Margin, Padding</tspan></text>
+<text x="536.0" y="753.0" font-size="13" fill="#24292f"><tspan>and Background.</tspan></text>
+<circle cx="1164.0" cy="677.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="681.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">B</text>
+<polyline points="845.0,765.0 845.0,779.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="779.0" width="638.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="536.0" y="801.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">StyleAdjuster::adjust</tspan><tspan>, then </tspan><tspan font-family="monospace" font-size="12.22">context.builder.build()</tspan></text>
+<polyline points="845.0,813.0 845.0,827.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="827.0" width="638.0" height="70.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="849.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">StyleResolverForElement::cascade_style_and_visited</tspan><tspan> (</tspan><tspan font-family="monospace" font-size="12.22">style_resolver.rs</tspan><tspan>):</tspan></text>
+<text x="536.0" y="867.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">rule_cache.insert_if_possible(guards, &amp;values, pseudo, &amp;inputs, &amp;conditions)</tspan></text>
+<text x="536.0" y="885.0" font-size="13" fill="#24292f"><tspan>inserts a new entry under E2's node.</tspan></text>
+<circle cx="1164.0" cy="827.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="831.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">C</text>
+<text x="20.0" y="939.0" font-size="13" fill="#24292f"><tspan>Red outline and letter: what this PR changes. A: the key. B: the miss and the full reset cascade. C: one cache entry per element.</tspan></text>
+<text x="20.0" y="957.0" font-size="13" fill="#24292f"><tspan>Gray dashed outline: unchanged by this PR. Solid gray: context.</tspan></text>
+</svg>

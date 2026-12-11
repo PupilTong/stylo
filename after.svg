@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1257" viewBox="0 0 1200 1257" font-family="sans-serif">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#57606a"/></marker>
+<marker id="arrow-red" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,5 L0,10 z" fill="#d1242f"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="1257" fill="#ffffff"/>
+<text x="20.0" y="32.0" font-size="19" fill="#0b1f33" font-weight="bold"><tspan>After (this PR, e2ec5c1f2): the key is the first node below an eligible style attribute that the walk does not pass</tspan></text>
+<text x="20.0" y="54.0" font-size="13" fill="#24292f"><tspan>The entry records the reset longhands that style attribute declares. Same example: E1 misses and is inserted under the author rule node; E2 hits.</tspan></text>
+<rect x="20.0" y="70.0" width="470.0" height="439.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="32.0" y="92.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Rule tree of E1 and E2 (leaves at the top)</tspan></text>
+<rect x="510.0" y="70.0" width="670.0" height="439.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="522.0" y="92.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Key walk: </tspan><tspan font-family="monospace" font-size="13.63">key(guards, rules, allow_style_attribute) -&gt; Option&lt;CacheKey&gt;</tspan></text>
+<rect x="36.0" y="106.0" width="205.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="128.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>E1: style attribute</tspan></text>
+<text x="46.0" y="147.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color: red</tspan></text>
+<text x="46.0" y="165.0" font-size="13" fill="#24292f"><tspan>plain value: eligible</tspan></text>
+<rect x="269.0" y="106.0" width="205.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="279.0" y="128.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>E2: style attribute</tspan></text>
+<text x="279.0" y="147.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color: blue</tspan></text>
+<text x="279.0" y="165.0" font-size="13" fill="#24292f"><tspan>plain value: eligible</tspan></text>
+<polyline points="138.5,177.0 138.5,223.0" fill="none" stroke="#d1242f" stroke-width="3" marker-end="url(#arrow-red)"/>
+<polyline points="371.5,177.0 371.5,223.0" fill="none" stroke="#d1242f" stroke-width="3" marker-end="url(#arrow-red)"/>
+<text x="162.2" y="205.0" font-size="12" fill="#d1242f"><tspan>each walk passes its own node</tspan></text>
+<rect x="36.0" y="223.0" width="438.0" height="71.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="46.0" y="245.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>author rule node: the key of E1 and E2</tspan></text>
+<text x="46.0" y="264.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">width: 15%; height: 20%; margin: 1px; padding: 1px</tspan></text>
+<text x="46.0" y="282.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">CacheKey { node, style_attribute: {background-color} }</tspan></text>
+<circle cx="474.0" cy="223.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="474.0" y="227.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<polyline points="255.0,294.0 255.0,322.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="36.0" y="322.0" width="438.0" height="71.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="344.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>UA rule node (shared)</tspan></text>
+<text x="46.0" y="363.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">border-width: 0; border-style: solid;</tspan></text>
+<text x="46.0" y="381.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">position: relative; overflow: clip; min-width: 0</tspan></text>
+<polyline points="255.0,393.0 255.0,417.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="215.0" y="417.0" width="80.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="225.0" y="439.0" font-size="13" fill="#24292f"><tspan>root</tspan></text>
+<rect x="526.0" y="106.0" width="638.0" height="107.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="536.0" y="128.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan font-family="monospace" font-size="12.69">step(guards, node)</tspan><tspan>: today's test, split three ways</tspan></text>
+<text x="536.0" y="147.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">Pass</tspan><tspan>: animation, PresHints or style-attribute node, no reset longhand</tspan></text>
+<text x="560.0" y="165.0" font-size="13" fill="#24292f"><tspan>→ </tspan><tspan font-family="monospace" font-size="12.22">node.parent()</tspan></text>
+<text x="536.0" y="183.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">Stop</tspan><tspan>: any other node → </tspan><tspan font-family="monospace" font-size="12.22">CacheKey::at(node)</tspan><tspan>, today's key</tspan></text>
+<text x="536.0" y="201.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">StyleAttribute(block, decls)</tspan><tspan>: a style-attribute node with a reset longhand</tspan></text>
+<polyline points="845.0,213.0 845.0,237.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="853.0" y="230.0" font-size="12" fill="#1f2328"><tspan font-family="monospace" font-size="11.28">StyleAttribute</tspan></text>
+<rect x="526.0" y="237.0" width="638.0" height="89.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="259.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Eligible? If not: </tspan><tspan font-family="monospace" font-size="12.69">CacheKey::at(node)</tspan><tspan>, today's key</tspan></text>
+<text x="536.0" y="278.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">allow_style_attribute</tspan><tspan>: forced colors are off, and</tspan></text>
+<text x="536.0" y="296.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">style_attribute_reset_longhands(decls)</tspan><tspan> returns </tspan><tspan font-family="monospace" font-size="12.22">Some(set)</tspan><tspan>: every reset</tspan></text>
+<text x="536.0" y="314.0" font-size="13" fill="#24292f"><tspan>declaration is a plain value (the list in the left column)</tspan></text>
+<circle cx="1164.0" cy="237.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="241.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<polyline points="845.0,326.0 845.0,350.0" fill="none" stroke="#d1242f" stroke-width="3" marker-end="url(#arrow-red)"/>
+<text x="853.0" y="343.0" font-size="12" fill="#d1242f"><tspan>yes</tspan></text>
+<rect x="526.0" y="350.0" width="638.0" height="143.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="372.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Walk below it: </tspan><tspan font-family="monospace" font-size="12.69">candidate = node.parent()</tspan><tspan>, repeated</tspan></text>
+<text x="536.0" y="391.0" font-size="13" fill="#24292f"><tspan>• a node of the same block (</tspan><tspan font-family="monospace" font-size="12.22">is_node_of</tspan><tspan>): </tspan><tspan font-family="monospace" font-size="12.22">passed_normal |= !important</tspan></text>
+<text x="536.0" y="409.0" font-size="13" fill="#24292f"><tspan>• </tspan><tspan font-family="monospace" font-size="12.22">Pass</tspan><tspan>: next candidate</tspan></text>
+<text x="536.0" y="427.0" font-size="13" fill="#24292f"><tspan>• first </tspan><tspan font-family="monospace" font-size="12.22">Stop</tspan><tspan> with </tspan><tspan font-family="monospace" font-size="12.22">passed_normal</tspan><tspan>:</tspan></text>
+<text x="560.0" y="445.0" font-size="13" fill="#24292f"><tspan>→ </tspan><tspan font-family="monospace" font-size="12.22">CacheKey { node: candidate, style_attribute: set }</tspan></text>
+<text x="536.0" y="463.0" font-size="13" fill="#24292f"><tspan>• </tspan><tspan font-family="monospace" font-size="12.22">Stop</tspan><tspan> before </tspan><tspan font-family="monospace" font-size="12.22">passed_normal</tspan><tspan>, or another </tspan><tspan font-family="monospace" font-size="12.22">StyleAttribute</tspan><tspan>:</tspan></text>
+<text x="560.0" y="481.0" font-size="13" fill="#24292f"><tspan>→ </tspan><tspan font-family="monospace" font-size="12.22">CacheKey::at(node)</tspan><tspan>, today's key</tspan></text>
+<circle cx="1164.0" cy="350.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="354.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="20.0" y="529.0" width="470.0" height="339.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="32.0" y="551.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Eligibility of a style attribute</tspan></text>
+<rect x="36.0" y="565.0" width="438.0" height="287.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="46.0" y="587.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>Today's per-element key is kept when</tspan></text>
+<text x="46.0" y="606.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">style_attribute_reset_longhands</tspan><tspan> returns </tspan><tspan font-family="monospace" font-size="12.22">None</tspan><tspan>, because</tspan></text>
+<text x="46.0" y="624.0" font-size="13" fill="#24292f"><tspan>a reset declaration in the style attribute</tspan></text>
+<text x="54.0" y="642.0" font-size="13" fill="#24292f"><tspan>• is a CSS-wide keyword: </tspan><tspan font-family="monospace" font-size="12.22">initial</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">inherit</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">unset</tspan><tspan>,</tspan></text>
+<text x="62.0" y="660.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">revert</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">revert-layer</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">revert-rule</tspan></text>
+<text x="54.0" y="678.0" font-size="13" fill="#24292f"><tspan>• is unparsed: </tspan><tspan font-family="monospace" font-size="12.22">var()</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">env()</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">attr()</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">if()</tspan></text>
+<text x="54.0" y="696.0" font-size="13" fill="#24292f"><tspan>• sets a prioritary longhand (</tspan><tspan font-family="monospace" font-size="12.22">zoom</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">appearance</tspan><tspan>)</tspan></text>
+<text x="54.0" y="714.0" font-size="13" fill="#24292f"><tspan>• sets a logical longhand (</tspan><tspan font-family="monospace" font-size="12.22">margin-inline-start</tspan><tspan>, …)</tspan></text>
+<text x="46.0" y="732.0" font-size="13" fill="#24292f"><tspan>a node the walk does not pass lies above the style</tspan></text>
+<text x="46.0" y="750.0" font-size="13" fill="#24292f"><tspan>attribute's normal-level node:</tspan></text>
+<text x="54.0" y="768.0" font-size="13" fill="#24292f"><tspan>• an important rule</tspan></text>
+<text x="54.0" y="786.0" font-size="13" fill="#24292f"><tspan>• an animation or transition with a reset longhand</tspan></text>
+<text x="54.0" y="804.0" font-size="13" fill="#24292f"><tspan>• an outer-tree </tspan><tspan font-family="monospace" font-size="12.22">::part</tspan><tspan> rule</tspan></text>
+<text x="46.0" y="822.0" font-size="13" fill="#24292f"><tspan>forced colors are active: </tspan><tspan font-family="monospace" font-size="12.22">allow_style_attribute</tspan><tspan> is</tspan></text>
+<text x="46.0" y="840.0" font-size="13" fill="#24292f"><tspan>false in </tspan><tspan font-family="monospace" font-size="12.22">find</tspan><tspan> and in </tspan><tspan font-family="monospace" font-size="12.22">insert_if_possible</tspan></text>
+<circle cx="474.0" cy="565.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="474.0" y="569.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="510.0" y="529.0" width="670.0" height="490.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="522.0" y="551.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Cascade of E2: </tspan><tspan font-family="monospace" font-size="13.63">apply_declarations</tspan><tspan> (</tspan><tspan font-family="monospace" font-size="13.63">style/properties/cascade.rs</tspan><tspan>)</tspan></text>
+<rect x="526.0" y="565.0" width="638.0" height="34.0" rx="6" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="536.0" y="587.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">apply_custom_and_prioritary_properties</tspan><tspan>: custom properties, </tspan><tspan font-family="monospace" font-size="12.22">font-size</tspan><tspan>, …</tspan></text>
+<polyline points="845.0,599.0 845.0,613.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="613.0" width="638.0" height="89.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="635.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan font-family="monospace" font-size="12.69">RuleCache::find</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.69">key(..)</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.69">map.get(author node)</tspan></text>
+<text x="536.0" y="654.0" font-size="13" fill="#24292f"><tspan>first entry with </tspan><tspan font-family="monospace" font-size="12.22">key.style_attribute.contains_all(&amp;conditions.style_attribute)</tspan></text>
+<text x="536.0" y="672.0" font-size="13" fill="#24292f"><tspan>and </tspan><tspan font-family="monospace" font-size="12.22">conditions.matches(values, &amp;context.builder)</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.22">CacheHit { style, reapply }</tspan><tspan>:</tspan></text>
+<text x="536.0" y="690.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">style</tspan><tspan> = E1's values, </tspan><tspan font-family="monospace" font-size="12.22">reapply</tspan><tspan> = E2's set </tspan><tspan font-family="monospace" font-size="12.22">{background-color}</tspan></text>
+<circle cx="1164.0" cy="613.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="617.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<polyline points="845.0,702.0 845.0,716.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="716.0" width="638.0" height="71.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="738.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan font-family="monospace" font-size="12.69">try_to_use_cached_reset_properties</tspan><tspan> → </tspan><tspan font-family="monospace" font-size="12.69">Option&lt;LonghandIdSet&gt;</tspan></text>
+<text x="536.0" y="757.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">copy_reset_from(style)</tspan><tspan>; </tspan><tspan font-family="monospace" font-size="12.22">add_flags(style.flags &amp; rule_cache_copied_flags())</tspan><tspan>;</tspan></text>
+<text x="536.0" y="775.0" font-size="13" fill="#24292f"><tspan>returns </tspan><tspan font-family="monospace" font-size="12.22">Some(reapply)</tspan></text>
+<circle cx="1164.0" cy="716.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="720.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<polyline points="845.0,787.0 845.0,801.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="801.0" width="638.0" height="52.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="536.0" y="823.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">properties_to_apply = late_group_only_inherited()</tspan><tspan> ∪ </tspan><tspan font-family="monospace" font-size="12.22">reapply</tspan><tspan> (</tspan><tspan font-family="monospace" font-size="12.22">insert_all</tspan><tspan>)</tspan></text>
+<text x="536.0" y="841.0" font-size="13" fill="#24292f"><tspan>Needs: no non-prioritary longhand reads another's computed value in the cascade.</tspan></text>
+<circle cx="1164.0" cy="801.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="1164.0" y="805.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<polyline points="845.0,853.0 845.0,867.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="867.0" width="638.0" height="70.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="536.0" y="889.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">apply_non_prioritary_properties</tspan><tspan>: the inherited longhands and</tspan></text>
+<text x="536.0" y="907.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">background-color: blue</tspan><tspan> from E2's style attribute. Border, Box, Position,</tspan></text>
+<text x="536.0" y="925.0" font-size="13" fill="#24292f"><tspan>Margin and Padding stay pointer-equal to E1's; Background is cloned.</tspan></text>
+<polyline points="845.0,937.0 845.0,951.0" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="526.0" y="951.0" width="638.0" height="52.0" rx="6" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="536.0" y="973.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">StyleAdjuster::adjust</tspan><tspan> runs on the hit's values. A hit sets the conditions</tspan></text>
+<text x="536.0" y="991.0" font-size="13" fill="#24292f"><tspan>uncacheable, so </tspan><tspan font-family="monospace" font-size="12.22">insert_if_possible</tspan><tspan> inserts nothing for E2.</tspan></text>
+<rect x="20.0" y="888.0" width="470.0" height="291.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="32.0" y="910.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan font-family="monospace" font-size="13.63">RuleCache.map</tspan><tspan> after E1</tspan></text>
+<rect x="36.0" y="924.0" width="438.0" height="52.0" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="46.0" y="946.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">FxHashMap&lt;StrongRuleNode,</tspan></text>
+<text x="56.0" y="964.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">SmallVec&lt;[(CachedConditions, Arc&lt;ComputedValues&gt;); 1]&gt;&gt;</tspan></text>
+<rect x="36.0" y="990.0" width="438.0" height="143.0" rx="6" fill="#fff5f5" stroke="#d1242f" stroke-width="3"/>
+<text x="46.0" y="1012.0" font-size="13.5" fill="#1f2328" font-weight="bold"><tspan>key: the author rule node</tspan></text>
+<text x="46.0" y="1031.0" font-size="13" fill="#24292f"><tspan>entry: (</tspan><tspan font-family="monospace" font-size="12.22">CachedConditions</tspan><tspan>, E1's values)</tspan></text>
+<text x="46.0" y="1049.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">CachedConditions</tspan><tspan> gains </tspan><tspan font-family="monospace" font-size="12.22">style_attribute: LonghandIdSet</tspan><tspan>;</tspan></text>
+<text x="46.0" y="1067.0" font-size="13" fill="#24292f"><tspan>for E1's entry it is </tspan><tspan font-family="monospace" font-size="12.22">{background-color}</tspan></text>
+<text x="46.0" y="1085.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">insert_if_possible(…, allow_style_attribute)</tspan><tspan> inserts</tspan></text>
+<text x="46.0" y="1103.0" font-size="13" fill="#24292f"><tspan>nothing once a key holds </tspan><tspan font-family="monospace" font-size="12.22">MAX_ENTRIES_PER_KEY</tspan><tspan> = 8</tspan></text>
+<text x="46.0" y="1121.0" font-size="13" fill="#24292f"><tspan>entries. The cap applies to every key.</tspan></text>
+<circle cx="474.0" cy="990.0" r="12" fill="#d1242f" stroke="#ffffff" stroke-width="2"/>
+<text x="474.0" y="994.5" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="510.0" y="1039.0" width="670.0" height="140.0" rx="8" fill="#ffffff" stroke="#afb8c1" stroke-width="1.2"/>
+<text x="522.0" y="1061.0" font-size="14.5" fill="#0b1f33" font-weight="bold"><tspan>Debug check (</tspan><tspan font-family="monospace" font-size="13.63">debug_assertions</tspan><tspan> and the </tspan><tspan font-family="monospace" font-size="13.63">servo</tspan><tspan> feature, new)</tspan></text>
+<rect x="526.0" y="1075.0" width="638.0" height="88.0" rx="6" fill="#fff8c5" stroke="#9a6700" stroke-width="1.2"/>
+<text x="536.0" y="1097.0" font-size="13" fill="#24292f"><tspan>With </tspan><tspan font-family="monospace" font-size="12.22">STYLO_VERIFY_RULE_CACHE=1</tspan><tspan>, </tspan><tspan font-family="monospace" font-size="12.22">Stylist::cascade_style_and_visited</tspan></text>
+<text x="536.0" y="1115.0" font-size="13" fill="#24292f"><tspan>cascades every style that consulted the cache again with </tspan><tspan font-family="monospace" font-size="12.22">rule_cache = None</tspan><tspan>.</tspan></text>
+<text x="536.0" y="1133.0" font-size="13" fill="#24292f"><tspan font-family="monospace" font-size="12.22">verify_against_uncached</tspan><tspan> panics on any difference outside the copied</tspan></text>
+<text x="536.0" y="1151.0" font-size="13" fill="#24292f"><tspan>dependency flags.</tspan></text>
+<text x="20.0" y="1205.0" font-size="13" fill="#24292f"><tspan>Red outline and number: a Review focus item in the PR body. Red dashed outline: the cases that keep today's key.</tspan></text>
+<text x="20.0" y="1223.0" font-size="13" fill="#24292f"><tspan>Red arrows: the walk passes an eligible style attribute.</tspan></text>
+<text x="20.0" y="1241.0" font-size="13" fill="#24292f"><tspan>Gray dashed outline: unchanged by this PR. Solid gray: context. Yellow: new debug-only check.</tspan></text>
+</svg>
