@@ -155,6 +155,48 @@ fn undocumented_canonical_spellings_do_not_leak_through_aliases() {
 }
 
 #[test]
+fn css_transforms_2_properties_are_content_enabled() {
+    // Seeded as a W3C extension beyond Lynx's property index; see the comment
+    // above `backface-visibility` in lynx_properties.txt. `transform-style`
+    // was internal storage before; it is now in the authored closure.
+    for name in [
+        "backface-visibility",
+        "perspective-origin",
+        "transform-style",
+    ] {
+        assert!(
+            is_content_enabled(name),
+            "`{name}` must be content-enabled under the `lynx` feature"
+        );
+    }
+}
+
+#[test]
+fn prefixed_transform_aliases_are_not_authorable() {
+    // Upstream declares `-webkit-`/`-moz-` spellings for the transform
+    // family (`extra_prefixes`, and the `-webkit-transform`/
+    // `-webkit-perspective` legacy shorthands). The Lynx name table keeps
+    // only the seeded spellings, so the new css-transforms-2 properties
+    // behave as `transform`, `transform-origin` and `perspective` do.
+    for name in [
+        "-webkit-transform",
+        "-webkit-transform-origin",
+        "-webkit-perspective",
+        "-webkit-backface-visibility",
+        "-webkit-perspective-origin",
+        "-webkit-transform-style",
+        "-moz-transform",
+        "-moz-transform-origin",
+        "-moz-perspective",
+        "-moz-backface-visibility",
+        "-moz-perspective-origin",
+        "-moz-transform-style",
+    ] {
+        assert!(!is_content_enabled(name), "`{name}` is not a Lynx spelling");
+    }
+}
+
+#[test]
 fn custom_properties_are_still_supported() {
     // Custom properties go through a different id space and must be unaffected.
     assert!(is_content_enabled("--lynx-custom"));

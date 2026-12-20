@@ -38,6 +38,20 @@ animation-timing-function
 animation
 aspect-ratio
 backdrop-filter
+# css-transforms-2's `backface-visibility`, `perspective-origin` and
+# `transform-style` (https://drafts.csswg.org/css-transforms-2/) are a
+# user-directed W3C extension beyond Lynx's property index. Native Lynx has none
+# of the three (no property id, parser or platform code; of the transform
+# properties its tools/css_generator/css_defines/ defines only `transform`,
+# `transform-origin` and `perspective`). web-core forwards every declaration to
+# the browser unchanged (web-core/src/style_transformer/transformer.rs), so
+# they take effect on the web target. lynx-vello's compatibility target is
+# web-core, and the behaviour implemented is the W3C one. `perspective-origin`
+# and `transform-style` are below. Their `-webkit-` and `-moz-` aliases stay
+# out, as those of `transform`, `transform-origin` and `perspective` do. The
+# transform function grammar is unchanged: `scaleZ()`, `scale3d()`,
+# `rotate3d()` and `perspective()` stay rejected.
+backface-visibility
 background-clip
 background-color
 background-image
@@ -216,6 +230,7 @@ padding-left
 padding-right
 padding-top
 padding
+perspective-origin
 perspective
 pointer-events
 position
@@ -293,6 +308,7 @@ text-stroke
 -webkit-text-security
 top
 transform-origin
+transform-style
 transform
 transition-delay
 transition-duration
