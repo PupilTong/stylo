@@ -60,6 +60,12 @@ impl Parse for TransitionProperty {
         let id = match PropertyId::parse_ignoring_rule_type(ident, context) {
             Ok(id) => id,
             Err(..) => {
+                // The Lynx name table omits the `all` property, which authors
+                // can't set, but `all` is still a keyword of this value.
+                #[cfg(feature = "lynx")]
+                if ident.eq_ignore_ascii_case("all") {
+                    return Ok(TransitionProperty::all());
+                }
                 // None is not acceptable as a single transition-property.
                 return Ok(TransitionProperty::Unsupported(CustomIdent::from_ident(
                     ident,
