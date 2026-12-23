@@ -984,3 +984,26 @@ fn fit_tolerance_keeps_its_keywords_at_computed_value_time() {
         assert_eq!(percentage.0.to_length(), None);
     });
 }
+
+#[test]
+fn transition_property_all_parses_as_upstream() {
+    // The `all` property is not in the Lynx name table, but `all` is a keyword
+    // of `transition-property`. The shorthand leaves it out where it is the
+    // initial value, which it does not do for an unsupported identifier.
+    // `lynx_feature_off_parity` has the same table.
+    for (declaration, longhand, shorthand) in [
+        ("transition: all", "all", "all"),
+        ("transition: all 1s", "all", "1s"),
+        ("transition: ALL 0.5s linear", "all", "0.5s linear"),
+        ("transition: all 1s, width 2s", "all, width", "1s, width 2s"),
+    ] {
+        assert_eq!(
+            serialized_from(declaration, "transition-property"),
+            longhand
+        );
+        assert_eq!(serialized_from(declaration, "transition"), shorthand);
+    }
+    assert_eq!(serialized("transition-property", "ALL"), "all");
+    rejects("transition-property", &["all none", "all, none"]);
+    assert!(!parses("all", "initial"));
+}

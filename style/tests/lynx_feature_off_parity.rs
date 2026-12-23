@@ -457,3 +457,39 @@ fn at_scope_stays_pref_gated() {
     assert_eq!(rules.len(), 1);
     assert!(matches!(rules[0], style::stylesheets::CssRule::Style(_)));
 }
+
+#[test]
+fn transition_property_all_is_a_keyword() {
+    // The table of `lynx_value_grammar`'s
+    // `transition_property_all_parses_as_upstream`.
+    let serialized = |declaration: &str, name: &str| {
+        let block = parse_style_attribute(
+            declaration,
+            &url_data(),
+            None,
+            QuirksMode::NoQuirks,
+            CssRuleType::Style,
+        );
+        let mut out = String::new();
+        block
+            .property_value_to_css(
+                &PropertyId::parse_enabled_for_all_content(name).unwrap(),
+                &mut out,
+            )
+            .unwrap();
+        out
+    };
+    for (declaration, longhand, shorthand) in [
+        ("transition: all", "all", "all"),
+        ("transition: all 1s", "all", "1s"),
+        ("transition: ALL 0.5s linear", "all", "0.5s linear"),
+        ("transition: all 1s, width 2s", "all, width", "1s, width 2s"),
+    ] {
+        assert_eq!(serialized(declaration, "transition-property"), longhand);
+        assert_eq!(serialized(declaration, "transition"), shorthand);
+    }
+    assert_eq!(
+        serialized("transition-property: ALL", "transition-property"),
+        "all"
+    );
+}
